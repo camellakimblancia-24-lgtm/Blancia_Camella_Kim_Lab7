@@ -14,7 +14,6 @@ class Product {
   });
 }
 
-//u can add any product u want, customize ur own store
 const List<Product> allProducts = [
   Product(name: 'Wireless Mouse', category: 'Electronics', price: 999.00, icon: Icons.mouse),
   Product(name: 'Bluetooth Speaker', category: 'Electronics', price: 1299.00, icon: Icons.speaker),

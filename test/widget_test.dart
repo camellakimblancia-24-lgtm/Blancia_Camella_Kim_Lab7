@@ -4,28 +4,39 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:blancia_camellakim_lab7/main.dart';
 
 void main() {
-  testWidgets('playlist screen shows the workout music header and song list', (WidgetTester tester) async {
-    await tester.pumpWidget(const MaterialApp(home: PlaylistScreen()));
+  testWidgets('category screen shows the store categories in a grid', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: CategoryGridScreen()));
 
-    expect(find.text('Playlist'), findsOneWidget);
-    expect(find.text('Workout Music'), findsOneWidget);
-    expect(find.text('Shape Of You'), findsOneWidget);
-    expect(find.text('Let It Happen'), findsWidgets);
+    expect(find.text('Categories'), findsOneWidget);
+    expect(find.text('Electronics'), findsOneWidget);
+    expect(find.text('Sportswear'), findsOneWidget);
+    expect(find.text('Stationery'), findsOneWidget);
   });
 
-  testWidgets('tapping a song opens the now playing screen with the selected title',
-      (WidgetTester tester) async {
-    await tester.pumpWidget(const MaterialApp(home: PlaylistScreen()));
+  testWidgets('tapping a category opens the filtered product list', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: CategoryGridScreen()));
 
-    await tester.tap(find.text('Shape Of You'));
+    await tester.tap(find.text('Electronics'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Now Playing'), findsOneWidget);
-    expect(find.text('Playing: Shape Of You'), findsOneWidget);
+    expect(find.text('Electronics'), findsWidgets);
+    expect(find.text('Wireless Mouse'), findsOneWidget);
+    expect(find.text('Bluetooth Speaker'), findsOneWidget);
 
-    await tester.tap(find.text('Stop and Go Back'));
+    await tester.tap(find.text('Wireless Mouse'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Playlist'), findsOneWidget);
+    expect(find.text('Product Details'), findsOneWidget);
+    expect(find.text('Price: ₱999.00'), findsOneWidget);
+  });
+
+  testWidgets('profile action opens the profile screen', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(home: CategoryGridScreen()));
+
+    await tester.tap(find.byIcon(Icons.person));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Profile'), findsOneWidget);
+    expect(find.text('Camella Kim Blancia'), findsOneWidget);
   });
 }
